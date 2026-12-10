@@ -1,0 +1,9 @@
+node_modules/
+temporary screenshots/
+old-site-backup/
+.claude/
+hodl.swiss_.png
+CLAUDE (1).md
+*.log
+.DS_Store
+Thumbs.db
