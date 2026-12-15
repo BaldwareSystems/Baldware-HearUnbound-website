@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schedule your hearing evaluation | Hear Unbound</title>
+<meta name="description" content="Choose the Hear Unbound service area nearest you in Central Florida and request your hearing evaluation appointment.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="assets/ha/Hear_Unbound_Square.png" type="image/png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to main content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A17 17 0 013 5a2 2 0 012-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></symbol>
+</svg>
+
+<div class="promo" id="promo">
+  <span><b>Try a premium hearing aid today</b> with a 30-day peace-of-mind trial.</span>
+  <button type="button" class="close" aria-label="Close announcement">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+</div>
+
+<div class="util">
+  <a class="util-link" href="index.html#providers"><svg><use href="#i-pin"/></svg>Care across Central Florida through our growing network. <u>See the coverage map</u></a>
+  <a class="util-mail" href="mailto:info@hearunbound.com?subject=Hear%20Unbound%20question"><svg><use href="#i-mail"/></svg>info@hearunbound.com</a>
+</div>
+
+<header class="site">
+  <a class="logo" href="index.html" aria-label="Hear Unbound home"><img src="assets/hear-unbound-horizontal.png" alt="Hear Unbound: Unbundled pricing. Uncompromised care." width="224" height="56"></a>
+  <nav class="main" aria-label="Main">
+    <a href="index.html#makers">Hearing aids</a>
+    <a href="index.html#includes">Pricing</a>
+    <a href="index.html#how">How it works</a>
+    <a href="index.html#providers">Find a provider</a>
+    <a href="faq.html">FAQ</a>
+  </nav>
+  <!-- PLACEHOLDER: replace the phone number once confirmed -->
+  <div class="h-actions">
+    <a class="tel" href="tel:+10000000000"><svg><use href="#i-phone"/></svg>(000) 000-0000</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="sch-hero">
+  <div class="kicker"><span class="gold-rule"></span>Our network is growing<span class="gold-rule"></span></div>
+  <h1>Let's schedule your hearing evaluation appointment.</h1>
+  <p>Choose the service area nearest you and tell us how to reach you. Our digital team will set up a short onboarding call, then send you your provider's name, address and phone number.</p>
+</section>
+
+<div class="sch">
+  <form class="sch-form" id="sch-form" novalidate>
+    <!-- PLACEHOLDER: this form opens the visitor's email app (mailto). Replace with a secure form endpoint or CRM when one exists. -->
+    <div class="sch-errors" id="sch-errors" role="alert" tabindex="-1" hidden></div>
+
+    <fieldset class="sch-areas">
+      <legend><span class="n">1</span>Choose the area nearest you</legend>
+      <label class="area-card"><input type="radio" name="area" value="north" required><span class="ac-in"><b>North of Orlando</b><span>Altamonte Springs and Winter Park</span></span></label>
+      <label class="area-card"><input type="radio" name="area" value="west"><span class="ac-in"><b>West of Orlando</b><span>Clermont</span></span></label>
+      <label class="area-card"><input type="radio" name="area" value="south"><span class="ac-in"><b>South of Orlando</b><span>Kissimmee</span></span></label>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">2</span>Your hearing aids</legend>
+      <div class="field">
+        <label for="aid">Hearing aid you're interested in <span class="optl">Optional</span></label>
+        <select id="aid" name="aid">
+          <option value="">Not sure yet</option>
+          <option>Phonak Audéo EON 90</option>
+          <option>Oticon Reveal 1</option>
+          <option>Oticon Zeal 1</option>
+          <option>ReSound Sensia 960S</option>
+          <option>Signia Pure Charge&amp;Go MaX 7</option>
+          <option>Widex Allure AI 440</option>
+          <option>Starkey Omega AI 24</option>
+        </select>
+      </div>
+      <label class="chk"><input type="checkbox" name="audiogram" id="audiogram"><span>I have a recent audiogram or hearing evaluation</span></label>
+      <p class="hint">Please don't attach medical records here. Bring your audiogram to your appointment, or send it to your provider once you have their contact details.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">3</span>How should we reach you?</legend>
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required maxlength="80">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20">
+        </div>
+        <div class="field">
+          <label for="email">Email <span class="optl">Optional</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="120">
+        </div>
+      </div>
+      <div class="field-row">
+        <fieldset class="field mini">
+          <legend>Best way to reach you</legend>
+          <div class="seg">
+            <label><input type="radio" name="contact" value="Phone call" checked><span>Call</span></label>
+            <label><input type="radio" name="contact" value="Text message"><span>Text</span></label>
+            <label><input type="radio" name="contact" value="Email"><span>Email</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="time">Best time</label>
+          <select id="time" name="time">
+            <option>Any time</option>
+            <option>Morning</option>
+            <option>Afternoon</option>
+            <option>Evening</option>
+          </select>
+        </div>
+      </div>
+    </fieldset>
+
+    <label class="chk consent"><input type="checkbox" name="consent" id="consent" required><span>I agree that Hear Unbound's digital team may contact me by phone, text or email about scheduling my hearing evaluation. Consent is not a condition of purchase. Message and data rates may apply. I have read the <a href="privacy.html">Privacy Policy</a>.</span></label>
+
+    <button type="submit" class="btn btn-gold sch-submit">Send my appointment request</button>
+    <p class="sch-note">This opens your email app with your request ready to send to info@hearunbound.com. Prefer to talk? Call <a href="tel:+10000000000">(000) 000-0000</a>.</p>
+
+    <div class="sch-done" id="sch-done" hidden>
+      <h2 tabindex="-1">Your request is ready to send</h2>
+      <p>Your email app should now be open with your appointment request. Press send, and our digital team will contact you to set up your onboarding call.</p>
+      <p>If your email app didn't open, copy your request and email it to <b>info@hearunbound.com</b>.</p>
+      <label class="sr-only" for="sch-copy-text">Your appointment request</label>
+      <textarea id="sch-copy-text" readonly rows="8"></textarea>
+      <button type="button" class="btn btn-navy" id="sch-copy">Copy my request</button>
+    </div>
+  </form>
+
+  <aside class="sch-side" aria-labelledby="next-title">
+    <h2 id="next-title">What happens next</h2>
+    <ol class="sch-steps">
+      <li><b>Onboarding call</b><span>Our digital team reviews the program with you and answers your questions.</span></li>
+      <li><b>Your provider</b><span>You receive the name, address and phone number of the licensed provider you'll see.</span></li>
+      <li><b>Your appointment</b><span>A comprehensive hearing evaluation and fitting, then your 30-day peace-of-mind trial with up to four visits.</span></li>
+    </ol>
+    <div class="sch-why">
+      <p>Why don't we list provider names on the site? Our providers offer bundled care in their own practices, and the network's pricing depends on not advertising their names publicly. <a href="faq.html">Read the FAQ</a></p>
+    </div>
+    <div class="sch-trial">
+      <span class="trial-ic" aria-hidden="true"><svg><use href="#i-shield"/></svg></span>
+      <p><b>30-day peace-of-mind trial.</b> Your provider can see you up to four times to fine-tune your hearing aids.</p>
+    </div>
+  </aside>
+</div>
+</main>
+
+<footer>
+  <img src="assets/hear-unbound-horizontal.png" alt="Hear Unbound" width="224" height="56">
+  <div class="f-links">
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="faq.html">FAQ</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+    </nav>
+    <a class="f-mail" href="mailto:info@hearunbound.com?subject=Hear%20Unbound%20question"><svg><use href="#i-mail"/></svg>info@hearunbound.com</a>
+  </div>
+  <p class="f-legal">Hear Unbound is an online lead generation website. Prescription hearing aids are not mailed directly to patients, as this is prohibited by Florida law. Individual results vary. A licensed hearing care provider determines whether hearing aids are recommended for your hearing loss and dispenses the hearing aids. All licensed hearing care providers in our network abide by the Florida Statutes and hold an active license to test and treat hearing loss in a certified soundproof environment. &copy; 2026 Hear Unbound.</p>
+</footer>
+<script src="js/schedule.js"></script>
+</body>
+</html>
