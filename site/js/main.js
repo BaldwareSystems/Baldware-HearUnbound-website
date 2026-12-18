@@ -1,7 +1,7 @@
 /* What to expect: port of the React StepsPath component to plain JS */
 (function(){
   const root=document.getElementById('sp'); if(!root) return;
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const R=()=>!!(window.huReduced&&window.huReduced());
   const route=root.querySelector('.sp-route'), svg=route.querySelector('svg.track');
   const base=svg.querySelector('.sp-path'), fill=svg.querySelector('.sp-fill'), knob=root.querySelector('.sp-knob');
   const box=root.querySelector('.sp-cards'), ul=box.querySelector('ul'), cards=[...ul.children];
@@ -41,6 +41,7 @@
     knob.style.transform=`translate(${px(p/last)-22}px,${wave(p/last)-22}px)`;
     cards.forEach((li,i)=>{
       const d=i-p, a=Math.abs(d), s=Math.sign(d);
+      const reduce=R();
       const x=reduce?d*(cw+16):s*Math.min(a,1)*cw*.7+Math.max(0,a-1)*cw*.2*s;
       const ry=reduce?0:clamp(d,-1.3,1.3)*-30, sc=reduce?1:1-Math.min(a,2)*.1;
       li.style.transform=`translateX(${x}px) rotateY(${ry}deg) scale(${sc})`;
@@ -73,7 +74,7 @@
   }
 
   function burst(){
-    if(reduce) return;
+    if(R()) return;
     const wrap=document.createElement('span'); wrap.className='sp-burst';
     for(let k=0;k<10;k++){const b=document.createElement('b');b.style.background=k%2?'#D4B477':'#285578';wrap.appendChild(b)}
     knob.appendChild(wrap);
@@ -88,7 +89,7 @@
     target=clamp(t,0,n-1); vel=v; cancelAnimationFrame(raf);
     let prevT=performance.now(); const from=pos;
     const tick=now=>{
-      if(reduce){
+      if(R()){
         const k=Math.min(1,(now-prevT)/200); pos=from+(target-from)*k; render(pos);
         if(k<1) raf=requestAnimationFrame(tick); return;
       }
@@ -146,7 +147,8 @@
   new ResizeObserver(layout).observe(route);
   layout();
   if(document.fonts) document.fonts.ready.then(layout);
-  if(!reduce) setPlay(true);
+  if(!R()) setPlay(true);
+  addEventListener('hu:prefs',e=>{if(e.detail.pref==='motion'){if(R()) stopPlay(); render(pos);}});
 })();
 
 
@@ -306,7 +308,6 @@ document.addEventListener('click',e=>{
    section drives one timeline: the text recedes, the makers card rises and settles. */
 (()=>{
   const sec=document.getElementById('welcome'); if(!sec) return;
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const stage=sec.querySelector('.intro-stage'), text=sec.querySelector('.intro-text'), wrap=sec.querySelector('.intro-card-wrap'), card=sec.querySelector('.intro-card'), cue=sec.querySelector('.intro-cue');
   const header=document.querySelector('header.site');
   const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
@@ -316,7 +317,7 @@ document.addEventListener('click',e=>{
   const setHdr=()=>sec.style.setProperty('--hdr',(header?header.offsetHeight:0)+'px');
   const frame=()=>{
     raf=0;
-    if(reduce.matches){text.style.cssText='';wrap.style.cssText='';return;}
+    if(window.huReduced&&window.huReduced()){text.style.cssText='';wrap.style.cssText='';return;}
     const r=sec.getBoundingClientRect(), span=sec.offsetHeight-stage.offsetHeight;
     const p=span>0?clamp(-r.top/span):0;
     const out=ease(seg(p,0.02,0.5));
@@ -331,7 +332,7 @@ document.addEventListener('click',e=>{
   setHdr(); frame();
   addEventListener('scroll',req,{passive:true});
   addEventListener('resize',()=>{setHdr();req();});
-  reduce.addEventListener('change',req);
+  addEventListener('hu:prefs',()=>{setHdr();req();});
   // soft light that follows the pointer across the card
   card.addEventListener('pointermove',e=>{const b=card.getBoundingClientRect(); card.style.setProperty('--mx',(e.clientX-b.left)+'px'); card.style.setProperty('--my',(e.clientY-b.top)+'px');});
 })();

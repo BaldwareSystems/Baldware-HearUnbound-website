@@ -10,6 +10,7 @@
 <link rel="icon" href="assets/ha/Hear_Unbound_Square.png" type="image/png">
 <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<script src="js/early.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -153,6 +154,19 @@
   </ul>
 </div>
 
+<!-- Photo: Alena Darmel on Pexels (pexels.com/photo/8153752), free under the Pexels license. Mood image only: the people pictured are not customers and do not endorse Hear Unbound. -->
+<section class="moment" aria-labelledby="moment-title">
+  <div class="moment-media">
+    <img src="assets/photos/friends-cafe-2000.jpg" srcset="assets/photos/friends-cafe-1000.jpg 1000w, assets/photos/friends-cafe-2000.jpg 2000w" sizes="(max-width:900px) 100vw, 62vw" width="2000" height="1333" loading="lazy" decoding="async" alt="Four friends in their sixties laughing together around a table at a busy cafe">
+  </div>
+  <div class="moment-copy">
+    <div class="kicker"><span class="gold-rule"></span>Back in the conversation</div>
+    <h2 id="moment-title">Hear every voice at the table.</h2>
+    <p class="lead">Busy restaurants and family dinners are where hearing loss is felt most. Today's premium hearing aids are designed to focus on the voices in front of you and soften the noise around you, so you can stay in the conversation and catch the punchline the first time.</p>
+    <a class="btn btn-gold" href="schedule.html">Find a hearing care provider near you</a>
+  </div>
+</section>
+
 <section class="lineup" id="makers" aria-labelledby="lu-title">
   <div class="lu-head">
     <div>
@@ -174,6 +188,7 @@
     </div>
     <p class="lu-count" aria-live="polite">Showing 7 hearing aids</p>
   </div>
+  <p class="lu-swipe" aria-hidden="true">Swipe to see every model</p>
 
   <div class="lu-grid">
     <article class="ha" id="ha-phonak" data-brand="Phonak" data-name="Phonak Audéo EON 90" data-price="$4,395">
@@ -468,6 +483,11 @@
         <a class="pin" href="schedule.html?area=south" aria-label="Schedule near Kissimmee, south of Orlando" style="--d:1.8s"><g transform="translate(355.8 425.4)"><circle class="area" r="58"/><circle class="pulse" r="58"/><circle class="edge" r="58"/><circle class="hit" r="22"/><circle class="dot" r="10"/><g class="tip" transform="translate(0 -26)"><rect x="-58" y="-24" width="116" height="24" rx="12"/><text y="-8" text-anchor="middle">Schedule here</text></g></g></a>
         </svg>
       </div>
+      <ul class="map-areas" aria-label="Service areas">
+        <li><a href="schedule.html?area=north"><b>North of Orlando</b><span>Altamonte Springs and Winter Park</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="schedule.html?area=west"><b>West of Orlando</b><span>Clermont</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="schedule.html?area=south"><b>South of Orlando</b><span>Kissimmee</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      </ul>
       <figcaption class="map-key"><span class="k-pin" aria-hidden="true"></span>Hear Unbound service areas. Select a pin to schedule.<small>Map data &copy; OpenStreetMap contributors and U.S. Census Bureau</small></figcaption>
     </figure>
   </div>
@@ -613,5 +633,6 @@
 <a class="reward" href="#start">Free hearing evaluation</a>
 
 <script src="js/main.js"></script>
+<script src="js/prefs.js"></script>
 </body>
 </html>
