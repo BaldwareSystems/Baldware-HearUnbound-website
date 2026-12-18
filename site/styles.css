@@ -1192,3 +1192,79 @@ html[data-theme="dark"] .makers-band a:hover{background:#fff}
 @media (max-width:1180px){.util{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}}
 .h-actions .tel,.h-actions .btn{white-space:nowrap}
 @media (max-width:1366px){html[lang="es"] nav.main{gap:0}html[lang="es"] nav.main a{padding:0 9px}html[lang="es"] header.site{gap:16px}}
+
+/* v8: guided scheduling chat */
+.chatpanel{display:flex;flex-direction:column;width:min(420px,calc(100% - 36px));max-height:min(680px,calc(100dvh - 116px));padding:0;overflow:hidden}
+.chatpanel:focus{outline:none}
+.cp-head{align-items:flex-start;padding:18px 18px 14px 22px;border-bottom:1px solid rgba(255,255,255,.1)}
+.cp-title{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.cp-title span{font-size:1.25rem;line-height:1.45;color:rgba(237,243,248,.68)}
+.cp-restart{flex:none;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;font:600 1.25rem var(--f-body)}
+.cp-restart:hover{background:rgba(255,255,255,.1)}
+.cp-restart:active{transform:scale(.96)}
+.cp-x{flex:none}
+.cp-x:active{transform:scale(.94)}
+.cp-log{flex:1 1 auto;min-height:120px;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;padding:18px 18px 8px}
+.cp-msg{max-width:90%;padding:11px 15px;border-radius:16px 16px 16px 5px;background:rgba(255,255,255,.08);color:#edf3f8;font-size:1.5rem;line-height:1.55;animation:cp-msg .35s var(--ease) both}
+.cp-msg b{color:#fff;font-weight:700}
+.cp-msg.me{align-self:flex-end;border-radius:16px 16px 5px 16px;background:var(--gold);color:var(--navy);font-weight:600}
+@keyframes cp-msg{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cp-typing{align-self:flex-start;display:flex;gap:5px;padding:14px 16px;border-radius:16px 16px 16px 5px;background:rgba(255,255,255,.08)}
+.cp-typing i{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:cp-dot 1s infinite ease-in-out}
+.cp-typing i:nth-child(2){animation-delay:.15s}.cp-typing i:nth-child(3){animation-delay:.3s}
+@keyframes cp-dot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.cp-reply{flex:none;padding:8px 18px 18px}
+.cp-reply:empty{display:none}
+.cp-choices{display:flex;flex-wrap:wrap;gap:8px;max-height:40vh;overflow-y:auto;animation:cp-msg .35s var(--ease) both}
+.cp-choice{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid rgba(212,180,119,.7);background:transparent;color:#fff;font:600 1.45rem/1.3 var(--f-body);text-align:center;cursor:pointer;transition:transform .2s var(--ease)}
+.cp-choice:hover{background:rgba(212,180,119,.16)}
+.cp-choice:active{transform:scale(.97)}
+.cp-choice.primary{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.cp-choice.primary:hover{background:#dcc08a}
+.cp-choice.wide{flex:1 1 100%;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 16px;border-radius:12px;text-align:left}
+.cp-choice.wide span{font-weight:500;font-size:1.3rem;color:rgba(237,243,248,.72)}
+.chatpanel .cp-choice:focus-visible,.chatpanel .cp-restart:focus-visible,.chatpanel .cp-x:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cp-form{max-width:100%;width:100%;display:flex;flex-direction:column;gap:12px;padding:16px}
+.cp-field{display:flex;flex-direction:column;gap:6px;border:0;margin:0;padding:0;min-width:0}
+.cp-field label,.cp-field legend{padding:0;margin:0 0 2px;font-weight:600;font-size:1.35rem;color:#fff}
+.cp-field .optl{margin-left:6px;font-weight:500;font-size:1.2rem;color:rgba(237,243,248,.6)}
+.cp-field input,.cp-field select{height:46px;padding:0 12px;border-radius:8px;border:1.5px solid rgba(255,255,255,.25);background:#fff;color:var(--navy);font:500 1.55rem var(--f-body)}
+.cp-field input:focus-visible,.cp-field select:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.cp-field input[aria-invalid="true"]{border-color:#ff9a8a;box-shadow:0 0 0 2px rgba(255,154,138,.35)}
+.cp-seg{display:flex;border:1.5px solid rgba(255,255,255,.25);border-radius:8px;overflow:hidden;min-height:44px}
+.cp-seg label{flex:1;position:relative;display:grid;margin:0;cursor:pointer}
+.cp-seg label+label{border-left:1.5px solid rgba(255,255,255,.25)}
+.cp-seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.cp-seg span{display:grid;place-items:center;font-weight:600;font-size:1.4rem;color:#fff}
+.cp-seg label:hover span{background:rgba(255,255,255,.08)}
+.cp-seg label:active span{opacity:.8}
+.cp-seg input:checked+span{background:var(--gold);color:var(--navy)}
+.cp-seg input:focus-visible+span{outline:2px solid var(--gold);outline-offset:-4px;border-radius:6px}
+.cp-chk{display:flex;gap:10px;align-items:flex-start;font-size:1.3rem;line-height:1.5;color:rgba(237,243,248,.85);cursor:pointer}
+.cp-chk input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--gold);cursor:pointer}
+.cp-chk a{color:var(--gold-lt,#EBD9B0);text-decoration:underline;text-underline-offset:2px}
+.cp-chk a:hover{color:#fff}
+.cp-send{width:100%;height:50px}
+.chatpanel .cp-fine{margin:0;font-size:1.2rem;line-height:1.5;color:rgba(237,243,248,.62);text-align:center}
+.cp-errors{padding:12px 14px;border-radius:10px;border:1.5px solid #ff9a8a;background:rgba(255,154,138,.12);font-size:1.35rem;color:#fff}
+.chatpanel .cp-errors p{margin:0;font-size:1.35rem;font-weight:700;color:#fff}
+.cp-errors ul{margin:6px 0 0;padding-left:20px}
+@media (max-width:700px){
+  .chatpanel{left:8px;right:8px;bottom:8px;width:auto;max-height:calc(100dvh - 16px)}
+  body.chat-open{overflow:hidden}
+  .cp-choices{max-height:46vh}
+}
+html[data-motion="off"] .cp-typing{display:none}
+
+/* schedule form: hints that sit under a full-width question */
+.hint.flush{margin-left:0}
+.sch-eval{margin-top:26px!important}
+.cp-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:10px;row-gap:4px;align-items:center}
+.cp-title{display:contents}
+.cp-title b{grid-column:1;grid-row:1}
+.cp-title span{grid-column:1/-1;grid-row:2}
+.cp-restart{grid-column:2;grid-row:1}
+.cp-x{grid-column:3;grid-row:1}
+.cp-errors:focus{outline:2px solid #ff9a8a;outline-offset:2px}
+.seg span{text-align:center;padding:4px 8px;line-height:1.25}

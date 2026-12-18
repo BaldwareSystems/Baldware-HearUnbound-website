@@ -65,9 +65,7 @@
     <a href="#providers">Find a provider</a>
     <a href="faq.html">FAQ</a>
   </nav>
-  <!-- PLACEHOLDER: replace the phone number once confirmed -->
   <div class="h-actions">
-    <a class="tel" href="tel:+10000000000"><svg><use href="#i-phone"/></svg>(000) 000-0000</a>
     <a class="btn btn-primary" href="schedule.html">Begin your journey</a>
   </div>
 </header>
@@ -590,22 +588,19 @@
   <div class="ctas">
     <a class="btn btn-navy" href="schedule.html">Find a hearing care provider near you</a>
     <button type="button" class="btn btn-line" data-open-chat><svg><use href="#i-chat"/></svg>Chat with our agents</button>
-    <!-- PLACEHOLDER: replace with the real phone number once confirmed -->
-    <a class="btn btn-line" href="tel:+10000000000"><svg><use href="#i-phone"/></svg>Call (000) 000-0000</a>
   </div>
   <p class="closer-mail">Or email <a href="mailto:info@hearunbound.com?subject=Hear%20Unbound%20question">info@hearunbound.com</a></p>
 </section>
 
 <div class="chatpanel" id="chatpanel" role="dialog" aria-modal="true" aria-labelledby="chat-title" hidden>
-  <div class="cp-head"><b id="chat-title">Talk with our agents</b><button type="button" class="cp-x" aria-label="Close chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <!-- PLACEHOLDER: the live chat agent will be embedded here once it exists -->
-  <p>Our digital team can answer your questions and help you book your hearing evaluation. Live chat is coming soon. For now, reach us one of these ways:</p>
-  <div class="cp-actions">
-    <a class="btn btn-gold" href="schedule.html"><svg><use href="#i-cal"/></svg>Request an appointment</a>
-    <a class="btn btn-outline-light" href="tel:+10000000000"><svg><use href="#i-phone"/></svg>Call us</a>
-    <a class="btn btn-outline-light" href="mailto:info@hearunbound.com?subject=Question%20for%20the%20Hear%20Unbound%20team"><svg><use href="#i-mail"/></svg>Email us</a>
+  <!-- Guided scheduling chat (js/chat.js). It runs in the browser and sends nothing until the visitor presses send, which opens their email app. Replace the mailto with a secure endpoint or CRM when one exists. -->
+  <div class="cp-head">
+    <div class="cp-title"><b id="chat-title">Schedule your appointment</b><span>Automated assistant. Our digital team follows up with you personally.</span></div>
+    <button type="button" class="cp-restart" hidden>Start over</button>
+    <button type="button" class="cp-x" aria-label="Close chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
-  <p class="cp-mail">Email doesn't open? Write to <b>info@hearunbound.com</b> <button type="button" class="cp-copy" data-copy="info@hearunbound.com">Copy address</button></p>
+  <div class="cp-log" role="log" aria-live="polite" aria-label="Conversation"></div>
+  <div class="cp-reply"></div>
 </div>
 
 </main>
@@ -633,6 +628,7 @@
 <a class="reward" href="#start">Free hearing evaluation</a>
 
 <script src="js/main.js"></script>
+<script src="js/chat.js"></script>
 <script src="js/prefs.js"></script>
 </body>
 </html>

@@ -16,13 +16,34 @@
     var r = form.querySelector('input[name="area"][value="' + area + '"]');
     if (r) r.checked = true;
   }
+  var sel = document.getElementById('aid');
   var aid = params.get('aid');
   if (aid) {
-    var sel = document.getElementById('aid');
     for (var i = 0; i < sel.options.length; i++) {
       if (sel.options[i].text === aid) { sel.selectedIndex = i; break; }
     }
   }
+
+  // Experienced wearers can name a manufacturer; the model list then shows only that maker's models.
+  var makerField = document.getElementById('maker-field');
+  var maker = document.getElementById('maker');
+  function experienced() { return (form.querySelector('input[name="experience"]:checked') || {}).value === 'experienced'; }
+  function filterModels() {
+    var m = experienced() ? maker.value : '';
+    for (var i = 1; i < sel.options.length; i++) {
+      var o = sel.options[i], show = !m || o.getAttribute('data-maker') === m;
+      o.hidden = !show; o.disabled = !show;
+    }
+    if (sel.selectedOptions[0] && sel.selectedOptions[0].disabled) sel.selectedIndex = 0;
+  }
+  form.querySelectorAll('input[name="experience"]').forEach(function (r) {
+    r.addEventListener('change', function () { makerField.hidden = !experienced(); filterModels(); });
+  });
+  maker.addEventListener('change', filterModels);
+  sel.addEventListener('change', function () {
+    var o = sel.selectedOptions[0];
+    if (experienced() && o && o.getAttribute('data-maker')) maker.value = o.getAttribute('data-maker');
+  });
 
   var errBox = document.getElementById('sch-errors');
   var done = document.getElementById('sch-done');
@@ -42,7 +63,11 @@
     var name = form.elements.name, phone = form.elements.phone, email = form.elements.email, consent = form.elements.consent;
     var contact = (form.querySelector('input[name="contact"]:checked') || {}).value || 'Phone call';
 
+    var expVal = (form.querySelector('input[name="experience"]:checked') || {}).value;
+    var evalVal = (form.querySelector('input[name="evaluation"]:checked') || {}).value;
     if (!areaVal) errors.push(['area-first', 'Choose the area nearest you.']);
+    if (!expVal) errors.push(['exp-first', 'Tell us if this is your first time or if you wear hearing aids now.']);
+    if (!evalVal) errors.push(['eval-yes', 'Tell us if you have had a hearing evaluation in the last 6 months.']);
     setInvalid(name, !val('name')); if (!val('name')) errors.push(['name', 'Enter your name.']);
     var digits = val('phone').replace(/\D/g, '');
     var phoneBad = digits.length < 10 || digits.length > 11;
@@ -79,16 +104,22 @@
       "I'd like to schedule a hearing evaluation appointment.",
       '',
       'Area: ' + AREAS[areaVal],
-      'Hearing aid: ' + (val('aid') || 'Not sure yet'),
-      'Recent audiogram: ' + (form.elements.audiogram.checked ? 'Yes' : 'No'),
+      'Hearing aid experience: ' + (expVal === 'experienced' ? 'Experienced hearing aid wearer' : 'First time considering hearing aids'),
+    ];
+    if (expVal === 'experienced') lines.push('Preferred manufacturer: ' + (val('maker') || 'No preference'));
+    lines.push(
+      'Model considering: ' + (val('aid') || 'Not sure yet'),
+      'Hearing evaluation in the last 6 months: ' + evalVal,
       'Name: ' + val('name'),
       'Phone: ' + val('phone'),
       'Email: ' + (val('email') || 'Not provided'),
       'Best way to reach me: ' + contact,
       'Best time: ' + val('time'),
+      'Language used on the site: ' + (document.documentElement.lang === 'es' ? 'Spanish' : 'English'),
+      'Request source: Website scheduling page',
       '',
       'I agree to be contacted by phone, text or email about scheduling.'
-    ];
+    );
     var body = lines.join('\n');
     var subject = 'Hearing evaluation request: ' + AREAS[areaVal].split(' (')[0];
     copyText.value = 'To: ' + TO + '\nSubject: ' + subject + '\n\n' + body;

@@ -202,23 +202,6 @@ document.querySelectorAll('.ha-thumbs').forEach(g=>{
 /* Logo band: each logo jumps to the lineup, filtered to that maker */
 document.querySelectorAll('[data-brand-link]').forEach(a=>a.addEventListener('click',()=>window.huFilter&&window.huFilter(a.dataset.brandLink)));
 
-/* Chat panel: placeholder until the live digital-team chat is embedded */
-(()=>{
-  const panel=document.getElementById('chatpanel'); if(!panel) return;
-  let opener=null;
-  const scrim=document.createElement('div'); scrim.className='cp-scrim'; scrim.hidden=true; panel.before(scrim);
-  const close=()=>{panel.hidden=true; scrim.hidden=true; if(opener) opener.focus();};
-  document.querySelectorAll('[data-open-chat]').forEach(b=>b.addEventListener('click',()=>{
-    opener=b; panel.hidden=false; scrim.hidden=false; panel.querySelector('.cp-x').focus();
-  }));
-  panel.querySelector('.cp-x').addEventListener('click',close);
-  scrim.addEventListener('click',close);
-  // keep keyboard focus inside the open dialog
-  panel.addEventListener('keydown',e=>{if(e.key!=='Tab') return; const f=[...panel.querySelectorAll('a[href],button:not([disabled])')]; const first=f[0], last=f[f.length-1];
-    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();} else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden) close();});
-})();
-
 /* Closing section remembers the hearing aid chosen on the page */
 const huCloser=()=>{
   const el=document.querySelector('.closer-pick'); if(!el) return;
