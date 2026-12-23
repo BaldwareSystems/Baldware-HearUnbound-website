@@ -291,7 +291,7 @@
       list: [['sensia', 'AI noise reduction and four microphones that focus on the person in front of you.'],
              ['widex', 'Clarity Boost separates speech from noise strongly.'],
              ['phonak', 'Spheric Speech Clarity separates speech from noise in real time.']],
-      note: 'The Phonak and Widex programs work best when you switch them on yourself in loud places.' },
+      note: "Phonak's Spheric Speech in Loud Noise program and Widex Clarity Boost work best when you switch them on yourself in loud places." },
     fidelity: { intro: 'For the most natural sound quality:',
       list: [['widex', 'Very natural sound with almost no delay, which musicians love.'],
              ['reveal', 'An open, natural sound with BrainHearing.'],

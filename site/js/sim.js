@@ -1,7 +1,7 @@
 /* Hearing simulator: a restaurant conversation with background noise. The slider moves from
    "without hearing aids" (muffled speech, loud room) to "with hearing aids" (clear speech,
    softer room). The sound is shaped in the browser with the Web Audio API. Nothing is
-   recorded or sent. Recordings: assets/audio (same sample as altamontefamilyhearing.com). */
+   recorded or sent. Recordings: assets/audio. */
 (function () {
   var box = document.getElementById('sim');
   if (!box) return;

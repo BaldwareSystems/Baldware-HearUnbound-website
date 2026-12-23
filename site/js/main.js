@@ -321,9 +321,8 @@ document.addEventListener('click',e=>{
   card.addEventListener('pointermove',e=>{const b=card.getBoundingClientRect(); card.style.setProperty('--mx',(e.clientX-b.left)+'px'); card.style.setProperty('--my',(e.clientY-b.top)+'px');});
 })();
 
-/* Back in the conversation: two short clips of friends talking and laughing at a cafe table,
-   crossfading into one another.
-   Muted, plays only while on screen, never loads on data saver, and shows the still photo
+/* Back in the conversation: two short clips of four friends laughing and celebrating around a
+   table, crossfading into one another. Muted, plays only while on screen, never loads on data saver, and shows the still photo
    instead when motion is off. The pause button stays available the whole time it plays. */
 (()=>{
   const box=document.querySelector('[data-reel]'); if(!box) return;
@@ -331,10 +330,10 @@ document.addEventListener('click',e=>{
   if(vids.length<2) return;
   const small=()=>Math.min(innerWidth,box.offsetWidth||innerWidth)*(devicePixelRatio||1)<1000;
   // pos: which part of the frame stays in view. flip: mirrored so the face sits clear of the left fade.
-  const CLIPS=[{id:'6829620',end:7.6,pos:'50% 50%'},{id:'6829625',end:9.5,pos:'30% 30%',flip:true}];
+  const CLIPS=[{id:'6761345',end:9.1,pos:'0% 50%',flip:true},{id:'6761346',end:8.2,pos:'50% 50%'}];
   const saveData=navigator.connection&&navigator.connection.saveData;
   let cur=0, clip=0, inView=false, userPaused=false, started=false, fading=false;
-  const src=c=>`assets/video/cafe-${c.id}-${small()?540:720}.mp4`;
+  const src=c=>`assets/video/table-${c.id}-${small()?540:720}.mp4`;
   const at=i=>CLIPS[i%CLIPS.length];
   const R=()=>!!(window.huReduced&&window.huReduced());
   const setBtn=()=>{
@@ -343,7 +342,9 @@ document.addEventListener('click',e=>{
     btn.setAttribute('aria-label',playing?'Pause the video':'Play the video');
     btn.querySelector('use').setAttribute('href',playing?'#i-pause':'#i-play');
   };
-  const load=(v,c)=>{v.src=src(c);v.dataset.end=c.end;v.style.objectPosition=c.pos||'';v.style.transform=c.flip?'scaleX(-1)':'';v.load();};
+  const load=(v,c)=>{
+    v.src=src(c);v.dataset.end=c.end;v.style.objectPosition=c.pos||'';v.style.transform=c.flip?'scaleX(-1)':'';v.load();
+  };
   const play=v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{});};
   function start(){
     if(started||saveData||R()) return;

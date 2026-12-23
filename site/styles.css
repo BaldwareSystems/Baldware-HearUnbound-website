@@ -1701,10 +1701,6 @@ html[data-theme="dark"] .founders-chk b{color:var(--gold-lt)}
 html[data-theme="dark"] .finder .fw-note{color:#fff}
 
 /* ---------- v10 ---------- */
-/* a thin dark outline around the gold prices, so they stand out for visitors with low vision */
-.hero-price .hp-fig,.ic-price b{-webkit-text-stroke:1.5px rgba(0,0,0,.88);paint-order:stroke fill}
-.now .dr-v b,.ledger-gold .total b,.pd-price b{-webkit-text-stroke:1px rgba(0,0,0,.85);paint-order:stroke fill}
-
 /* spam trap: kept out of sight and out of the tab order */
 .hp-field{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
 
@@ -1715,3 +1711,8 @@ html[data-theme="dark"] .finder .fw-note{color:#fff}
 
 /* what Ava can do today, at the top of each conversation */
 .cp-about{margin:0 0 6px;padding:2px 0 2px 12px;border-left:2px solid rgba(212,180,119,.65);font-size:1.3rem;line-height:1.5;color:rgba(237,243,248,.72)}
+
+/* ---------- v12 ---------- */
+/* footer: our email address beside the request link */
+.f-act{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px}
+.f-mail:active,.f-links nav a:active{opacity:.7}

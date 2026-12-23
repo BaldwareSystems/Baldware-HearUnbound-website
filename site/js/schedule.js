@@ -18,7 +18,7 @@
 
   // Prefill the area from a map pin, and the hearing aid and color from the lineup or product page.
   var area = params.get('area');
-  if (area && AREAS[area]) {
+  if (area && Object.prototype.hasOwnProperty.call(AREAS, area)) {
     var r = form.querySelector('input[name="area"][value="' + area + '"]');
     if (r) r.checked = true;
   }

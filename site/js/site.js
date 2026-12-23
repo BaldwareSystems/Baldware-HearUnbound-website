@@ -206,20 +206,35 @@
     });
     w.onclose = function () { window.dispatchEvent(new CustomEvent('hu:founders-closed')); };
   };
-  // show once per visit: after 12 seconds, or once the visitor has scrolled a good way down
+  /* Show once per visit, when the visitor scrolls down to the end of the hearing aid models,
+     where they're reading the last row of prices. [data-founders-at] marks that spot: the
+     fine print under the lineup on the home page, the help band after the last model on the
+     product page. A jump past it with a link doesn't count; scrolling through it does. */
   if (sget('hu-founders')) return;
-  var fired = false;
-  function maybe() {
-    if (fired || sget('hu-founders')) return;
-    if (d.body.classList.contains('chat-open') || d.body.classList.contains('dlg-open') || d.body.classList.contains('menu-open')) { setTimeout(maybe, 6000); return; }
+  var end = d.querySelector('[data-founders-at]');
+  if (!end) return;
+  var fired = false, timer = 0, ticking = false;
+  var busy = function () {
+    var c = d.body.classList;
+    return c.contains('chat-open') || c.contains('dlg-open') || c.contains('menu-open');
+  };
+  var top = function () { return end.getBoundingClientRect().top; };
+  function show() {
+    timer = 0;
+    if (fired || sget('hu-founders')) return stop();
+    if (top() >= innerHeight) return;            // scrolled back up above the end of the models
+    if (busy()) { timer = setTimeout(show, 6000); return; }
     fired = true;
-    removeEventListener('scroll', onScroll);
+    stop();
     window.huFounders();
   }
-  function onScroll() {
-    var h = d.documentElement.scrollHeight - innerHeight;
-    if (h > 0 && scrollY / h > 0.32) maybe();
+  function check() {
+    ticking = false;
+    if (fired || timer) return;
+    var r = end.getBoundingClientRect();
+    if (r.top < innerHeight * 0.92 && r.bottom > 0) timer = setTimeout(show, 900);
   }
-  setTimeout(maybe, 12000);
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(check); } }
+  function stop() { removeEventListener('scroll', onScroll); }
   addEventListener('scroll', onScroll, { passive: true });
 })();
