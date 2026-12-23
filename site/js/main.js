@@ -152,15 +152,6 @@
 })();
 
 
-/* Lineup photo switchers (Signia device/charger, Widex colors) */
-document.querySelectorAll('.ha-thumbs').forEach(g=>{
-  const vis=g.closest('.ha-vis'), pics=[...vis.querySelectorAll(':scope > img')], btns=[...g.querySelectorAll('button')];
-  btns.forEach((b,i)=>b.addEventListener('click',()=>{
-    btns.forEach((x,j)=>x.setAttribute('aria-pressed',String(i===j)));
-    pics.forEach((p,j)=>{p.hidden=i!==j;});
-  }));
-});
-
 /* Hearing aid lineup: brand filter + single selection with floating bar */
 (()=>{
   const sec=document.getElementById('makers'); if(!sec) return;
@@ -211,26 +202,29 @@ const huCloser=()=>{
 };
 document.addEventListener('click',e=>{if(e.target.closest('.ha-select,.sb-x')) setTimeout(huCloser,0);});
 
-/* Hearing aid finder: three questions, then two suggested starting points */
+/* Hearing aid finder: three questions, then two or three suggested starting points.
+   The third answer picks a fixed shortlist chosen by our team; the others are scored. */
 (()=>{
   const w=document.getElementById('fw'); if(!w) return;
   const qs=[...w.querySelectorAll('.fw-q')], result=w.querySelector('.fw-result'), picks=w.querySelector('.fw-picks');
   const next=w.querySelector('.fw-next'), back=w.querySelector('.fw-back'), stepLbl=w.querySelector('.fw-step'), bars=[...w.querySelectorAll('.prog i')];
   const models={
-    phonak:{id:'ha-phonak',brand:'Phonak',name:'Phonak Audéo EON 90',why:'Strong background noise reduction that works automatically.'},
-    reveal:{id:'ha-reveal',brand:'Oticon',name:'Oticon Reveal 1',why:'Clear speech and smooth, automatic changes between places.'},
+    phonak:{id:'ha-phonak',brand:'Phonak',name:'Phonak Audéo EON Sphere 90',why:'Spheric Speech Clarity separates speech from background noise in real time, and it adjusts automatically.'},
+    reveal:{id:'ha-reveal',brand:'Oticon',name:'Oticon Reveal 1',why:'Clear, natural speech and smooth, automatic changes between places.'},
     zeal:{id:'ha-zeal',brand:'Oticon',name:'Oticon Zeal 1',why:'Clear audio in the most discreet, in-the-canal fit.'},
-    sensia:{id:'ha-sensia',brand:'ReSound',name:'ReSound Sensia 960S',why:'A very small receiver-in-ear with strong noise reduction.'},
-    signia:{id:'ha-signia',brand:'Signia',name:'Signia Pure Charge&Go MaX 7',why:'Automatic AI adjustment and balanced sound for most needs.'},
-    widex:{id:'ha-widex',brand:'Widex',name:'Widex Allure AI 440',why:'Natural, high-fidelity sound, ideal for music lovers.'},
+    sensia:{id:'ha-sensia',brand:'ReSound',name:'ReSound Sensia 960S',why:'A very small receiver-in-ear with strong AI noise reduction that adjusts on its own.'},
+    signia:{id:'ha-signia',brand:'Signia',name:'Signia Pure Charge&Go MaX 7',why:'Natural sound, including your own voice, with automatic AI adjustment.'},
+    widex:{id:'ha-widex',brand:'Widex',name:'Widex Allure AI 440',why:'Natural, high-fidelity sound, plus Clarity Boost for loud places.'},
     starkey:{id:'ha-starkey',brand:'Starkey',name:'Starkey Omega AI 24',why:'The longest battery life, plus fall alerts and balance tools.'}
   };
   const weights=[
     {noise:{phonak:3,sensia:3,reveal:1,widex:1},calls:{signia:3,starkey:2,reveal:1},music:{widex:4,reveal:1},unsure:{signia:2,reveal:2,sensia:1}},
     {ric:{phonak:1,reveal:1,sensia:2,signia:1,widex:1,starkey:1},discreet:{zeal:5,sensia:1},battery:{starkey:4,signia:2},any:{}},
-    {auto:{signia:3,reveal:2,phonak:2},clarity:{phonak:3,sensia:3,reveal:1},fidelity:{widex:4,reveal:1},health:{starkey:4}}
+    {auto:{signia:3,sensia:3,phonak:3,reveal:1},clarity:{reveal:4,phonak:2,widex:2,sensia:1},fidelity:{widex:4,reveal:1},health:{starkey:4}}
   ];
+  const SHORT={auto:['sensia','phonak'],clarity:['sensia','widex','phonak'],fidelity:['widex','reveal','signia']};
   const ans=[null,null,null]; let step=0;
+  const note=w.querySelector('.fw-note');
   const show=()=>{
     qs.forEach((q,i)=>q.hidden=i!==step); result.hidden=step<3;
     bars.forEach((b,i)=>b.classList.toggle('on',i<=Math.min(step,2)));
@@ -243,15 +237,20 @@ document.addEventListener('click',e=>{if(e.target.closest('.ha-select,.sb-x')) s
     const opts=[...q.querySelectorAll('.opt')];
     opts.forEach(o=>o.addEventListener('click',()=>{
       opts.forEach(x=>x.setAttribute('aria-pressed',String(x===o))); ans[i]=o.dataset.v; next.disabled=false;
+      if(note&&q.contains(note)){note.textContent=o.dataset.info||'';note.hidden=!o.dataset.info;}
     }));
   });
   const score=()=>{
     const s={}; Object.keys(models).forEach(k=>s[k]=0);
     ans.forEach((a,i)=>{const m=weights[i][a]||{}; for(const k in m) s[k]+=m[k];});
-    return Object.keys(s).sort((a,b)=>s[b]-s[a]).slice(0,2);
+    const list=SHORT[ans[2]];
+    if(!list) return Object.keys(s).sort((a,b)=>s[b]-s[a]).slice(0,2);
+    /* only Zeal sits in the canal, and Starkey has the longest battery, so a style answer leads */
+    const lead=ans[1]==='discreet'?['zeal']:ans[1]==='battery'?['starkey']:[];
+    return [...new Set(lead.concat(list))].slice(0,3);
   };
   next.addEventListener('click',()=>{
-    if(step===3){ ans.fill(null); w.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed','false')); step=0; show(); qs[0].querySelector('.opt').focus(); return; }
+    if(step===3){ ans.fill(null); w.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed','false')); if(note){note.hidden=true;note.textContent='';} step=0; show(); qs[0].querySelector('.opt').focus(); return; }
     step++;
     if(step===3){
       picks.innerHTML='';
@@ -271,8 +270,8 @@ document.addEventListener('click',e=>{if(e.target.closest('.ha-select,.sb-x')) s
   show();
 })();
 
-/* Announcement bar close (was an inline onclick; moved here for the Content Security Policy) */
-(()=>{const promo=document.getElementById('promo'); if(!promo) return; promo.querySelector('.close').addEventListener('click',()=>promo.remove());})();
+/* Founders Rate button in the pricing section opens the same pop-up (js/site.js) */
+document.querySelectorAll('[data-founders-open]').forEach(b=>b.addEventListener('click',()=>window.huFounders&&window.huFounders()));
 
 /* Copy-address buttons, for visitors without an email app set up */
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
@@ -284,7 +283,9 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="schedule.html"]'); if(!a) return;
   const aid=window.huSelected?window.huSelected():''; if(!aid) return;
-  const u=new URL(a.getAttribute('href'),location.href); u.searchParams.set('aid',aid); a.href=u.pathname.split('/').pop()+u.search;
+  const u=new URL(a.getAttribute('href'),location.href); u.searchParams.set('aid',aid);
+  const col=window.huSelectedColor?window.huSelectedColor():''; if(col) u.searchParams.set('color',col); else u.searchParams.delete('color');
+  a.href=u.pathname.split('/').pop()+u.search;
 });
 
 /* Cinematic intro: the welcome words rise in on load (CSS), then scrolling through the
@@ -318,4 +319,57 @@ document.addEventListener('click',e=>{
   addEventListener('hu:prefs',()=>{setHdr();req();});
   // soft light that follows the pointer across the card
   card.addEventListener('pointermove',e=>{const b=card.getBoundingClientRect(); card.style.setProperty('--mx',(e.clientX-b.left)+'px'); card.style.setProperty('--my',(e.clientY-b.top)+'px');});
+})();
+
+/* Back in the conversation: two short clips of friends talking and laughing at a cafe table,
+   crossfading into one another.
+   Muted, plays only while on screen, never loads on data saver, and shows the still photo
+   instead when motion is off. The pause button stays available the whole time it plays. */
+(()=>{
+  const box=document.querySelector('[data-reel]'); if(!box) return;
+  const vids=[...box.querySelectorAll('video.mv')], btn=box.querySelector('.mv-toggle');
+  if(vids.length<2) return;
+  const small=()=>Math.min(innerWidth,box.offsetWidth||innerWidth)*(devicePixelRatio||1)<1000;
+  // pos: which part of the frame stays in view. flip: mirrored so the face sits clear of the left fade.
+  const CLIPS=[{id:'6829620',end:7.6,pos:'50% 50%'},{id:'6829625',end:9.5,pos:'30% 30%',flip:true}];
+  const saveData=navigator.connection&&navigator.connection.saveData;
+  let cur=0, clip=0, inView=false, userPaused=false, started=false, fading=false;
+  const src=c=>`assets/video/cafe-${c.id}-${small()?540:720}.mp4`;
+  const at=i=>CLIPS[i%CLIPS.length];
+  const R=()=>!!(window.huReduced&&window.huReduced());
+  const setBtn=()=>{
+    const playing=started&&!userPaused;
+    btn.setAttribute('aria-pressed',String(!playing));
+    btn.setAttribute('aria-label',playing?'Pause the video':'Play the video');
+    btn.querySelector('use').setAttribute('href',playing?'#i-pause':'#i-play');
+  };
+  const load=(v,c)=>{v.src=src(c);v.dataset.end=c.end;v.style.objectPosition=c.pos||'';v.style.transform=c.flip?'scaleX(-1)':'';v.load();};
+  const play=v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{});};
+  function start(){
+    if(started||saveData||R()) return;
+    started=true; btn.hidden=false;
+    load(vids[0],at(0)); load(vids[1],at(1));
+    vids[0].addEventListener('playing',()=>vids[0].classList.add('on'),{once:true});
+    play(vids[0]); setBtn();
+  }
+  function next(){
+    if(fading) return; fading=true;
+    const a=vids[cur], b=vids[1-cur];
+    clip=(clip+1)%CLIPS.length;
+    b.currentTime=0; play(b);
+    b.classList.add('on'); a.classList.remove('on');
+    setTimeout(()=>{a.pause(); load(a,at(clip+1)); cur=1-cur; fading=false;},1100);
+  }
+  vids.forEach(v=>v.addEventListener('timeupdate',()=>{ if(v===vids[cur]&&v.currentTime>=Number(v.dataset.end||99)-1) next(); }));
+  vids.forEach(v=>v.addEventListener('ended',()=>{ if(v===vids[cur]) next(); }));
+  function sync(){
+    if(!started) return;
+    const go=inView&&!userPaused&&!R();
+    if(go) play(vids[cur]); else vids.forEach(v=>v.pause());
+    box.classList.toggle('still',R());
+    setBtn();
+  }
+  btn.addEventListener('click',()=>{userPaused=!userPaused; sync();});
+  new IntersectionObserver(es=>{inView=es[0].isIntersecting; if(inView) start(); sync();},{threshold:.25}).observe(box);
+  addEventListener('hu:prefs',e=>{if(e.detail.pref==='motion'){ if(!R()&&inView) start(); sync(); }});
 })();

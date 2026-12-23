@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="styles.css">
 <script src="js/early.js"></script>
 </head>
-<body>
+<body data-founders>
 <a class="skip" href="#main">Skip to main content</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -40,12 +40,14 @@
   <symbol id="i-stream" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.6"/><path d="M8.5 8.5a5 5 0 000 7M15.5 8.5a5 5 0 010 7M5.6 5.6a9 9 0 000 12.8M18.4 5.6a9 9 0 010 12.8"/></symbol>
   <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.6 6 11a6 6 0 01-12 0c0-4.4 6-11 6-11z"/></symbol>
   <symbol id="i-spark" viewBox="0 0 24 24" fill="currentColor"><path d="M10 2.5l1.9 6.1L18 10.5l-6.1 1.9L10 18.5l-1.9-6.1L2 10.5l6.1-1.9z"/><path d="M18.5 14l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></symbol>
+  <symbol id="i-phones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="7" rx="1.5"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></symbol>
   <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
 </svg>
 
 <div class="promo" id="promo">
-  <span><b>Try a premium hearing aid today</b> with a 30-day peace-of-mind trial.</span>
-  <a href="schedule.html">Find a provider near you</a>
+  <a class="promo-msg" href="schedule.html"><b>Try a premium hearing aid today</b> with a 30-day peace-of-mind trial.</a>
+  <a class="promo-btn" href="schedule.html">Find a provider near you</a>
   <button type="button" class="close" aria-label="Close announcement">
     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
   </button>
@@ -53,7 +55,7 @@
 
 <div class="util">
   <a class="util-link" href="#providers"><svg><use href="#i-pin"/></svg>Care across Central Florida through our growing network. <u>See the coverage map</u></a>
-  <a class="util-mail" href="mailto:info@hearunbound.com?subject=Hear%20Unbound%20question"><svg><use href="#i-mail"/></svg>info@hearunbound.com</a>
+  <a class="util-mail" href="schedule.html#sch-form"><svg><use href="#i-cal"/></svg>Request your free evaluation</a>
 </div>
 
 <header class="site">
@@ -66,7 +68,7 @@
     <a href="faq.html">FAQ</a>
   </nav>
   <div class="h-actions">
-    <a class="btn btn-primary" href="schedule.html">Begin your journey</a>
+    <a class="btn btn-primary btn-glow" href="schedule.html">Begin your journey</a>
   </div>
 </header>
 
@@ -108,8 +110,9 @@
       <h2 id="hero-title" class="hero-h"><span>The best hearing aids.</span> <span>No compromises.</span></h2>
       <p class="hero-sub">Flagship technology from the six leading manufacturers, tested and fitted by a licensed hearing care provider. Pay for your hearing aids and the care to fit them, not years of services up front.</p>
       <div class="hero-price">
-        <b>$4,200</b>
-        <span><strong>per pair</strong>Example: ReSound Sensia 960S or Signia Pure Charge&amp;Go MaX 7, including your evaluation, fitting and 30-day trial.</span>
+        <b class="hp-fig"><span class="hp-cur">$</span>4,200</b>
+        <span class="hp-txt"><strong>per pair</strong>Example: ReSound Sensia 960S or Signia Pure Charge&amp;Go MaX 7, including your evaluation, fitting and 30-day trial.</span>
+        <p class="hp-vs">Bundled pairs in our market are often quoted at <s>$6,500 to $10,000</s>.</p>
       </div>
       <div class="hero-ctas">
         <a class="btn btn-gold" href="schedule.html">Hear better today</a>
@@ -152,16 +155,60 @@
   </ul>
 </div>
 
-<!-- Photo: Alena Darmel on Pexels (pexels.com/photo/8153752), free under the Pexels license. Mood image only: the people pictured are not customers and do not endorse Hear Unbound. -->
+<!-- Photo: Alena Darmel on Pexels (pexels.com/photo/8153752). Video: Pexels clips 6829620 and 6829625, friends talking at an outdoor cafe table. All free under the Pexels license. Mood footage only: the people pictured are not customers and do not endorse Hear Unbound. The photo is the poster and the fallback when motion is off. -->
 <section class="moment" aria-labelledby="moment-title">
-  <div class="moment-media">
-    <img src="assets/photos/friends-cafe-2000.jpg" srcset="assets/photos/friends-cafe-1000.jpg 1000w, assets/photos/friends-cafe-2000.jpg 2000w" sizes="(max-width:900px) 100vw, 62vw" width="2000" height="1333" loading="lazy" decoding="async" alt="Four friends in their sixties laughing together around a table at a busy cafe">
+  <div class="moment-media" data-reel>
+    <img class="moment-poster" src="assets/photos/friends-cafe-2000.jpg" srcset="assets/photos/friends-cafe-1000.jpg 1000w, assets/photos/friends-cafe-2000.jpg 2000w" sizes="(max-width:900px) 100vw, 62vw" width="2000" height="1333" loading="lazy" decoding="async" alt="Four friends in their sixties laughing together around a table at a busy cafe">
+    <video class="mv" muted playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+    <video class="mv" muted playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+    <button type="button" class="mv-toggle" aria-pressed="false" aria-label="Pause the video" hidden><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
   </div>
   <div class="moment-copy">
     <div class="kicker"><span class="gold-rule"></span>Back in the conversation</div>
     <h2 id="moment-title">Hear every voice at the table.</h2>
     <p class="lead">Busy restaurants and family dinners are where hearing loss is felt most. Today's premium hearing aids are designed to focus on the voices in front of you and soften the noise around you, so you can stay in the conversation and catch the punchline the first time.</p>
     <a class="btn btn-gold" href="schedule.html">Find a hearing care provider near you</a>
+  </div>
+</section>
+
+<!-- Hearing simulator: the same recording used on altamontefamilyhearing.com. The sound is shaped in the browser with the Web Audio API; nothing is recorded or sent. -->
+<section class="sim" id="simulator" aria-labelledby="sim-title">
+  <div class="sim-in">
+    <div class="sim-copy">
+      <div class="kicker"><span class="gold-rule"></span>Hearing simulator</div>
+      <h2 id="sim-title">Hear the difference better hearing can make.</h2>
+      <p class="lead">This sample recreates a conversation in a busy restaurant. Press play, then move the slider from "without hearing aids" to "with hearing aids" and listen to the voices come forward.</p>
+      <p class="sim-phones"><svg aria-hidden="true"><use href="#i-phones"/></svg>Headphones recommended</p>
+      <p class="sim-lang">The sample conversation is in English.</p>
+      <details class="sim-tx">
+        <summary>Read the conversation</summary>
+        <ol data-no-i18n>
+          <li><b>Friend 1:</b> Oh hey! It's been forever. How's the family?</li>
+          <li><b>Friend 2:</b> Good, really good. Sophie just turned sixteen on Saturday. We had the whole family over.</li>
+          <li><b>Friend 1:</b> Sorry, it's so loud in here. She turned… sixty?</li>
+          <li><b>Friend 2:</b> Sixteen! Six-teen. She's got her driving permit and everything.</li>
+          <li><b>Friend 1:</b> Sixteen! Stop it. Wasn't she just starting school?</li>
+        </ol>
+      </details>
+    </div>
+    <div class="sim-box" id="sim">
+      <div class="sim-screen">
+        <svg class="sim-wave" viewBox="0 0 600 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 85H600"/></svg>
+        <div class="sim-haze" aria-hidden="true"></div>
+        <p class="sim-cap" aria-hidden="true" data-no-i18n></p>
+        <span class="sim-badge" aria-hidden="true"><span class="sb-off">Without hearing aids</span><span class="sb-on">With hearing aids</span></span>
+      </div>
+      <div class="sim-ctrl">
+        <button type="button" class="sim-play" aria-label="Play the sample conversation"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+        <div class="sim-range">
+          <label for="sim-clarity">Move the slider to change what you hear</label>
+          <input type="range" id="sim-clarity" min="0" max="100" step="1" value="20" aria-valuetext="Mostly without hearing aids">
+          <div class="sim-ends" aria-hidden="true"><span>Without hearing aids</span><span>With hearing aids</span></div>
+        </div>
+      </div>
+      <p class="sim-hint" aria-live="polite">Press play to start the conversation</p>
+      <p class="sim-note">Simulation for illustration. Individual results vary.</p>
+    </div>
   </div>
 </section>
 
@@ -189,17 +236,17 @@
   <p class="lu-swipe" aria-hidden="true">Swipe to see every model</p>
 
   <div class="lu-grid">
-    <article class="ha" id="ha-phonak" data-brand="Phonak" data-name="Phonak Audéo EON 90" data-price="$4,395">
+    <article class="ha" id="ha-phonak" data-brand="Phonak" data-name="Phonak Audéo EON Sphere 90" data-price="$4,395">
       <div class="ha-vis">
         <span class="ha-logo"><img src="assets/ha/logo-phonak.png" width="400" height="82" alt="Phonak"></span>
-        <img class="blend" src="assets/ha/phonak-eon-90.webp" width="1500" height="1500" loading="lazy" alt="Phonak Audéo EON 90 hearing aid in graphite, with its clear receiver wire">
+        <img class="blend" src="assets/ha/phonak-eon-90.webp" width="1500" height="1500" loading="lazy" alt="Phonak Audéo EON Sphere 90 hearing aid in graphite, with its clear receiver wire">
       </div>
       <div class="ha-body">
-        <p class="ha-brand">Phonak</p><h3>Audéo EON 90</h3><p class="ha-style">Receiver-in-canal</p>
-        <p class="ha-known">Known for significant background noise reduction, with AI that works automatically.</p>
-        <ul class="ha-specs"><li><svg><use href="#i-batt"/></svg>About 22 hrs per charge</li><li><svg><use href="#i-stream"/></svg>Bluetooth and Auracast</li></ul>
-        <ul class="ha-feat"><li>Speech-in-noise processing that switches on automatically</li><li>Offered in eight shell colors</li></ul>
-        <div class="ha-foot"><p class="ha-price"><b>$4,395</b>per pair</p><button type="button" class="ha-select" aria-pressed="false">Select</button></div>
+        <p class="ha-brand">Phonak</p><h3>Audéo EON Sphere 90</h3><p class="ha-style">Receiver-in-canal</p>
+        <p class="ha-known">Known for clear speech in loud noise, with Spheric Speech Clarity that separates voices from background noise in real time.</p>
+        <ul class="ha-specs"><li><svg><use href="#i-batt"/></svg>Up to 38 hrs per charge</li><li><svg><use href="#i-stream"/></svg>Bluetooth and Auracast</li></ul>
+        <ul class="ha-feat"><li>Spheric Speech Clarity 3.0, exclusive to the Sphere version</li><li>Offered in eight shell colors</li></ul>
+        <div class="ha-foot"><p class="ha-price"><b>$4,395</b>per pair</p><div class="ha-acts"><a class="ha-more" href="hearing-aids.html#phonak">Learn more</a><button type="button" class="ha-select" aria-pressed="false">Select</button></div></div>
       </div>
     </article>
 
@@ -213,7 +260,7 @@
         <p class="ha-known">Known for clear speech fidelity and automatic transitions between environments.</p>
         <ul class="ha-specs"><li><svg><use href="#i-batt"/></svg>Up to 24 hrs per charge</li><li><svg><use href="#i-drop"/></svg>IP68 dust and water rated</li></ul>
         <ul class="ha-feat"><li>Dual AI, Speech AI and Context AI, working together</li><li>Stronger wind noise suppression than earlier Oticon models</li></ul>
-        <div class="ha-foot"><p class="ha-price"><b>$4,395</b>per pair</p><button type="button" class="ha-select" aria-pressed="false">Select</button></div>
+        <div class="ha-foot"><p class="ha-price"><b>$4,395</b>per pair</p><div class="ha-acts"><a class="ha-more" href="hearing-aids.html#reveal">Learn more</a><button type="button" class="ha-select" aria-pressed="false">Select</button></div></div>
       </div>
     </article>
 
@@ -228,7 +275,7 @@
         <p class="ha-known">Known for clear audio in the most discreet, completely-in-canal solution.</p>
         <ul class="ha-specs"><li><svg><use href="#i-batt"/></svg>Up to 20 hrs per charge</li><li><svg><use href="#i-stream"/></svg>LE Audio and Auracast</li></ul>
         <ul class="ha-feat"><li>Same DNN 2.0 sound engine as Oticon's flagship Intent</li><li>Pocket charger holds three extra charges</li></ul>
-        <div class="ha-foot"><p class="ha-price"><b>$4,395</b>per pair</p><button type="button" class="ha-select" aria-pressed="false">Select</button></div>
+        <div class="ha-foot"><p class="ha-price"><b>$4,395</b>per pair</p><div class="ha-acts"><a class="ha-more" href="hearing-aids.html#zeal">Learn more</a><button type="button" class="ha-select" aria-pressed="false">Select</button></div></div>
       </div>
     </article>
 
@@ -242,7 +289,7 @@
         <p class="ha-known">What ReSound calls the world's smallest AI receiver-in-ear hearing aid. Known for significant background noise reduction.</p>
         <ul class="ha-specs"><li><svg><use href="#i-batt"/></svg>24 hrs typical, up to 30</li><li><svg><use href="#i-stream"/></svg>LE Audio and Auracast</li></ul>
         <ul class="ha-feat"><li>AI reads your surroundings and adjusts features automatically</li><li>Four-microphone directional focus, IP68 rated</li></ul>
-        <div class="ha-foot"><p class="ha-price"><b>$4,200</b>per pair</p><button type="button" class="ha-select" aria-pressed="false">Select</button></div>
+        <div class="ha-foot"><p class="ha-price"><b>$4,200</b>per pair</p><div class="ha-acts"><a class="ha-more" href="hearing-aids.html#sensia">Learn more</a><button type="button" class="ha-select" aria-pressed="false">Select</button></div></div>
       </div>
     </article>
 
@@ -250,18 +297,13 @@
       <div class="ha-vis">
         <span class="ha-logo"><img src="assets/ha/logo-signia.png" width="139" height="160" alt="Signia" class="sq"></span>
         <img src="assets/ha/signia-max.png" width="732" height="1100" loading="lazy" alt="Signia Pure Charge&amp;Go MaX hearing aid in Dark Champagne">
-        <img class="cover" src="assets/ha/signia-charger.jpg" width="1400" height="934" loading="lazy" alt="Signia hearing aids in their charging case on a table" hidden>
-        <div class="ha-thumbs" role="group" aria-label="Signia photos">
-          <button type="button" aria-pressed="true" aria-label="Show the hearing aid"><img src="assets/ha/signia-max.png" alt=""></button>
-          <button type="button" aria-pressed="false" aria-label="Show the charging case"><img src="assets/ha/signia-charger.jpg" alt=""></button>
-        </div>
       </div>
       <div class="ha-body">
         <p class="ha-brand">Signia</p><h3>Pure Charge&amp;Go MaX 7</h3><p class="ha-style">Receiver-in-canal</p>
         <p class="ha-known">Known for automatic AI adjustment and balanced sound that suits most needs.</p>
         <ul class="ha-specs"><li><svg><use href="#i-batt"/></svg>About 30 hrs per charge</li><li><svg><use href="#i-stream"/></svg>Streaming and calls, iPhone and Android</li></ul>
         <ul class="ha-feat"><li>Four deep neural networks working on speech clarity</li><li>IP68 rated, with motion sensors for activity tracking</li></ul>
-        <div class="ha-foot"><p class="ha-price"><b>$4,200</b>per pair</p><button type="button" class="ha-select" aria-pressed="false">Select</button></div>
+        <div class="ha-foot"><p class="ha-price"><b>$4,200</b>per pair</p><div class="ha-acts"><a class="ha-more" href="hearing-aids.html#signia">Learn more</a><button type="button" class="ha-select" aria-pressed="false">Select</button></div></div>
       </div>
     </article>
 
@@ -269,18 +311,13 @@
       <div class="ha-vis">
         <span class="ha-logo"><img src="assets/ha/logo-widex.png" width="400" height="110" alt="Widex"></span>
         <img class="cover" src="assets/ha/widex-allure.jpg" width="900" height="807" loading="lazy" alt="Widex Allure AI hearing aids in champagne">
-        <img class="cover" src="assets/ha/widex-allure-black.jpg" width="846" height="1048" loading="lazy" alt="Widex Allure AI hearing aid in black" hidden>
-        <div class="ha-thumbs" role="group" aria-label="Widex colors">
-          <button type="button" aria-pressed="true" aria-label="Show champagne"><img src="assets/ha/widex-allure.jpg" alt=""></button>
-          <button type="button" aria-pressed="false" aria-label="Show black"><img src="assets/ha/widex-allure-black.jpg" alt=""></button>
-        </div>
       </div>
       <div class="ha-body">
         <p class="ha-brand">Widex</p><h3>Allure AI 440</h3><p class="ha-style">Receiver-in-canal, BTE and in-the-ear</p>
         <p class="ha-known">Known for high-fidelity sound and very low processing delay, ideal for musicians and anyone who loves natural sound. Strong noise reduction with the new Clarity Boost program.</p>
         <ul class="ha-specs"><li><svg><use href="#i-batt"/></svg>About 25 hrs per charge</li><li><svg><use href="#i-bolt"/></svg>30-minute quick charge, up to 4 hrs</li></ul>
         <ul class="ha-feat"><li>USB-C charging dock with status lights</li><li>Portable charger option holds up to five full charges</li></ul>
-        <div class="ha-foot"><p class="ha-price"><b>$4,200</b>per pair</p><button type="button" class="ha-select" aria-pressed="false">Select</button></div>
+        <div class="ha-foot"><p class="ha-price"><b>$4,200</b>per pair</p><div class="ha-acts"><a class="ha-more" href="hearing-aids.html#widex">Learn more</a><button type="button" class="ha-select" aria-pressed="false">Select</button></div></div>
       </div>
     </article>
 
@@ -295,7 +332,7 @@
         <p class="ha-known">Known for adaptive AI with deep neural network processing and very balanced sound. Comes in a smaller size, and a larger one with the longest battery life.</p>
         <ul class="ha-specs"><li><svg><use href="#i-batt"/></svg>Up to 51 hrs per charge</li><li><svg><use href="#i-stream"/></svg>Auracast broadcast audio</li></ul>
         <ul class="ha-feat"><li>Deep neural network sound processing built in</li><li>Fall alerts and balance tools for peace of mind</li></ul>
-        <div class="ha-foot"><p class="ha-price"><b>$4,200</b>per pair</p><button type="button" class="ha-select" aria-pressed="false">Select</button></div>
+        <div class="ha-foot"><p class="ha-price"><b>$4,200</b>per pair</p><div class="ha-acts"><a class="ha-more" href="hearing-aids.html#starkey">Learn more</a><button type="button" class="ha-select" aria-pressed="false">Select</button></div></div>
       </div>
     </article>
 
@@ -307,7 +344,7 @@
     </article>
   </div>
 
-  <p class="lu-fine">Product images supplied by the manufacturers. Product descriptions and battery hours reflect manufacturer information and vary with streaming, hearing loss and use. Working prices, not final. Single device pricing available.</p>
+  <p class="lu-fine">Product images supplied by the manufacturers. Product descriptions and battery hours reflect manufacturer information and vary with streaming, hearing loss and use. Colors on screen may look slightly different from the real devices. Single device pricing available.</p>
 </section>
 
 <aside class="trial" aria-label="30-day trial">
@@ -319,7 +356,7 @@
   <span class="sb-k">Your selection</span>
   <b class="sb-name"></b>
   <span class="sb-price"></span>
-  <a class="btn btn-gold" href="schedule.html">Begin your journey</a>
+  <a class="btn btn-gold btn-glow" href="schedule.html">Begin your journey</a>
   <button type="button" class="sb-x" aria-label="Clear selection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 
@@ -329,14 +366,38 @@
       <p class="unb-kicker">Unbundled pricing with <mark>Hear Unbound</mark></p>
       <h2 id="unb-title">Don't pay for all of your ongoing services up front.</h2>
       <p class="lead">Get the hearing care you need and deserve today, and continue your services with your provider. After your trial, pay as you go, choose a plan your provider offers, or see any provider that services your manufacturer.</p>
-      <a class="btn btn-gold" href="schedule.html">Begin your journey</a>
+      <a class="btn btn-gold btn-glow" href="schedule.html">Begin your journey</a>
     </div>
     <img class="unb-hand" src="assets/ha/oticon-zeal-hand-crop.png" width="1200" height="1109" loading="lazy" alt="A hand holding an Oticon Zeal hearing aid between two fingers, showing how small it is">
   </div>
 
+  <div class="deal" aria-labelledby="deal-title">
+    <div class="deal-head">
+      <h3 id="deal-title">A premium pair, without the bundle.</h3>
+      <p>Bundled hearing aids in our market are often quoted as a set at $6,500 to $10,000, with years of services built into the price. Saving on services you may not need yet can make a world of difference.</p>
+    </div>
+    <div class="deal-rows">
+      <div class="deal-row was">
+        <span class="dr-k">Typical bundled quote for a pair</span>
+        <span class="dr-v"><s>$6,500 to $10,000</s></span>
+        <span class="dr-bar" aria-hidden="true"><i></i></span>
+      </div>
+      <div class="deal-row now">
+        <span class="dr-k">Hear Unbound premium pair</span>
+        <span class="dr-v"><small>from</small> <b>$4,200</b></span>
+        <span class="dr-bar" aria-hidden="true"><i></i></span>
+      </div>
+    </div>
+    <div class="deal-founders">
+      <p><b>Founders Rate:</b> an additional $300 off any pair, for the first 10 sets ordered through Hear Unbound.</p>
+      <button type="button" class="btn btn-gold btn-glow" data-founders-open>See the Founders Rate</button>
+    </div>
+    <p class="deal-care">We still believe in ongoing care. People do best with their hearing aids when they keep seeing their provider for maintenance, service and an annual hearing test. With Hear Unbound, you choose when and how to pay for that care.</p>
+  </div>
+
   <div class="unb-ledger">
-    <div class="ledger">
-      <h3>Included in your price today</h3>
+    <div class="ledger ledger-gold">
+      <h3><span>Included in your price today</span></h3>
       <ul>
         <li>Comprehensive hearing evaluation<span>Complimentary</span></li>
         <li>Flagship hearing aids, one pair<span>Included</span></li>
@@ -344,7 +405,7 @@
         <li>Real ear measurement, when available<span>Included</span></li>
         <li>30-day trial with up to 4 visits<span>Included</span></li>
       </ul>
-      <div class="total">Pairs from<b>$4,200</b></div>
+      <div class="total"><span>Pairs from</span><b>$4,200</b></div>
     </div>
     <div class="ledger">
       <h3 class="later">Optional ongoing services after day 30</h3>
@@ -450,9 +511,9 @@
     <span class="ic" aria-hidden="true"><svg><use href="#i-chat"/></svg></span>
     <div>
       <h3>Guided by our digital team, start to finish</h3>
-      <p>To keep costs low while still delivering premium, unlocked hearing aids, Hear Unbound works with a professional digital team that guides you through the process. They are fully trained in this program, inside and out. Ask them anything, and they will help you schedule or secure your appointment. Once you choose the location that works best for you, they will send you your hearing care provider's contact information.</p>
+      <p>To keep costs low while still delivering premium, unlocked hearing aids, Hear Unbound works with a professional digital team that guides you through the process. They are fully trained in this program, inside and out. Ask them anything, and they will help you schedule or secure your appointment. Once you choose the location that works best for you and fill out our form, we will contact you to schedule your hearing evaluation appointment.</p>
     </div>
-    <button type="button" class="btn btn-gold" data-open-chat><svg><use href="#i-chat"/></svg>Chat with our agents</button>
+    <button type="button" class="btn btn-gold" data-open-chat><svg><use href="#i-chat"/></svg>Chat with us</button>
   </div>
 </section>
 
@@ -462,10 +523,10 @@
       <div class="kicker"><span class="gold-rule"></span>Our network is growing</div>
       <h2 id="prov-title">Select the hearing care provider nearest you.</h2>
       <p class="lead">Hear Unbound works with licensed hearing care providers across Central Florida, and more offices are joining. Select a gold service area on the map to schedule your hearing evaluation appointment near you.</p>
-      <p class="prov-note">Once you choose an area, our digital team sets up a short onboarding call, then sends you your provider's name, address and phone number.</p>
+      <p class="prov-note">Once you choose an area, our digital team sets up a short onboarding call and then helps you schedule your appointment with your hearing care provider.</p>
       <div class="prov-ctas">
         <a class="btn btn-gold" href="schedule.html">Find a hearing care provider near you</a>
-        <button type="button" class="btn btn-outline-light" data-open-chat><svg><use href="#i-chat"/></svg>Chat with our agents</button>
+        <button type="button" class="btn btn-outline-light" data-open-chat><svg><use href="#i-chat"/></svg>Chat with us</button>
       </div>
     </div>
 
@@ -476,15 +537,15 @@
           <defs>
             <radialGradient id="pinfill"><stop offset="0" stop-color="#EBD9B0" stop-opacity=".55"/><stop offset=".65" stop-color="#D4B477" stop-opacity=".2"/><stop offset="1" stop-color="#D4B477" stop-opacity=".05"/></radialGradient>
           </defs>
-        <a class="pin" href="schedule.html?area=north" aria-label="Schedule near Altamonte Springs and Winter Park, north of Orlando" style="--d:0s"><g transform="translate(379.1 261.4)"><circle class="area" r="58"/><circle class="pulse" r="58"/><circle class="edge" r="58"/><circle class="hit" r="22"/><circle class="dot" r="10"/><g class="tip" transform="translate(0 -26)"><rect x="-58" y="-24" width="116" height="24" rx="12"/><text y="-8" text-anchor="middle">Schedule here</text></g></g></a>
+        <a class="pin" href="schedule.html?area=north" aria-label="Schedule in the Altamonte Springs and Winter Park area, north of Orlando" style="--d:0s"><g transform="translate(379.1 261.4)"><circle class="area" r="58"/><circle class="pulse" r="58"/><circle class="edge" r="58"/><circle class="hit" r="22"/><circle class="dot" r="10"/><g class="tip" transform="translate(0 -26)"><rect x="-58" y="-24" width="116" height="24" rx="12"/><text y="-8" text-anchor="middle">Schedule here</text></g></g></a>
         <a class="pin" href="schedule.html?area=west" aria-label="Schedule near Clermont, west of Orlando" style="--d:0.9s"><g transform="translate(203.3 300)"><circle class="area" r="58"/><circle class="pulse" r="58"/><circle class="edge" r="58"/><circle class="hit" r="22"/><circle class="dot" r="10"/><g class="tip" transform="translate(0 -26)"><rect x="-58" y="-24" width="116" height="24" rx="12"/><text y="-8" text-anchor="middle">Schedule here</text></g></g></a>
         <a class="pin" href="schedule.html?area=south" aria-label="Schedule near Kissimmee, south of Orlando" style="--d:1.8s"><g transform="translate(355.8 425.4)"><circle class="area" r="58"/><circle class="pulse" r="58"/><circle class="edge" r="58"/><circle class="hit" r="22"/><circle class="dot" r="10"/><g class="tip" transform="translate(0 -26)"><rect x="-58" y="-24" width="116" height="24" rx="12"/><text y="-8" text-anchor="middle">Schedule here</text></g></g></a>
         </svg>
       </div>
       <ul class="map-areas" aria-label="Service areas">
-        <li><a href="schedule.html?area=north"><b>North of Orlando</b><span>Altamonte Springs and Winter Park</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-        <li><a href="schedule.html?area=west"><b>West of Orlando</b><span>Clermont</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-        <li><a href="schedule.html?area=south"><b>South of Orlando</b><span>Kissimmee</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="schedule.html?area=north"><b>North of Orlando</b><span>Altamonte Springs/Winter Park area</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="schedule.html?area=west"><b>West of Orlando</b><span>Near Clermont</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="schedule.html?area=south"><b>South of Orlando</b><span>Near Kissimmee</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
       </ul>
       <figcaption class="map-key"><span class="k-pin" aria-hidden="true"></span>Hear Unbound service areas. Select a pin to schedule.<small>Map data &copy; OpenStreetMap contributors and U.S. Census Bureau</small></figcaption>
     </figure>
@@ -508,7 +569,7 @@
       <span class="ic"><svg><use href="#i-shield"/></svg></span>
       <h3 id="warn-title">Don't buy hearing aids from websites that ship to your door.</h3>
       <p>In Florida, <b>selling prescription hearing aids by mail directly to the consumer is against the law.</b> Hearing aids that arrive in a box skip the evaluation, the fitting and the programming that make them work.</p>
-      <p>Seeing a licensed hearing care provider in your state ensures your hearing is properly tested and your hearing aids are programmed to your needs.</p>
+      <p>Seeing a licensed hearing care provider in your state ensures your hearing is properly tested and your hearing aids are programmed to your needs. Our program follows all of Florida's hearing aid dispensing laws, so you are protected and we can make sure you are hearing your best.</p>
       <p class="law">Florida Statutes § 484.054. Over-the-counter hearing aids are regulated separately.</p>
     </aside>
   </div>
@@ -560,11 +621,12 @@
       <h3>What matters most to you?</h3>
       <p class="sub">Choose the one you'd rank first.</p>
       <div class="opts" role="group" aria-label="What matters most to you?">
-        <button type="button" class="opt" aria-pressed="false" data-v="auto"><span class="ic"><svg><use href="#i-check"/></svg></span><span><b>Simple and automatic</b><span>Hearing aids that adjust on their own.</span></span></button>
-        <button type="button" class="opt" aria-pressed="false" data-v="clarity"><span class="ic"><svg><use href="#i-crowd"/></svg></span><span><b>Speech clarity in noise</b><span>Following conversation when it's loud.</span></span></button>
-        <button type="button" class="opt" aria-pressed="false" data-v="fidelity"><span class="ic"><svg><use href="#i-wave"/></svg></span><span><b>Sound quality</b><span>The most natural, high-fidelity sound.</span></span></button>
-        <button type="button" class="opt" aria-pressed="false" data-v="health"><span class="ic"><svg><use href="#i-shield"/></svg></span><span><b>Health and safety features</b><span>Fall alerts and activity tracking.</span></span></button>
+        <button type="button" class="opt" aria-pressed="false" data-v="auto" data-info="ReSound Sensia and Phonak Audéo EON Sphere are the most automatic of our hearing aids. They adjust on their own as you move between quiet and noisy places."><span class="ic"><svg><use href="#i-check"/></svg></span><span><b>Simple and automatic</b><span>Hearing aids that adjust on their own.</span></span></button>
+        <button type="button" class="opt" aria-pressed="false" data-v="clarity" data-info="ReSound Sensia, Widex Allure with Clarity Boost and Phonak Audéo EON Sphere are our strongest choices for speech in noise. Widex Clarity Boost and Phonak's loud-noise program work best when you switch them on yourself in loud places."><span class="ic"><svg><use href="#i-crowd"/></svg></span><span><b>Speech clarity in noise</b><span>Following conversation when it's loud.</span></span></button>
+        <button type="button" class="opt" aria-pressed="false" data-v="fidelity" data-info="Widex Allure is known for very natural sound with almost no delay, which musicians love. Oticon Reveal and Signia MaX are also known for natural, open sound."><span class="ic"><svg><use href="#i-wave"/></svg></span><span><b>Sound quality</b><span>The most natural, high-fidelity sound.</span></span></button>
+        <button type="button" class="opt" aria-pressed="false" data-v="health" data-info="Starkey Omega AI adds fall alerts and activity and balance tracking in its app, along with the longest battery life in our lineup."><span class="ic"><svg><use href="#i-shield"/></svg></span><span><b>Health and safety features</b><span>Fall alerts and activity tracking.</span></span></button>
       </div>
+      <p class="fw-note" aria-live="polite" hidden></p>
     </div>
 
     <div class="fw-result" hidden>
@@ -587,21 +649,10 @@
   <p class="closer-pick" aria-live="polite"></p>
   <div class="ctas">
     <a class="btn btn-navy" href="schedule.html">Find a hearing care provider near you</a>
-    <button type="button" class="btn btn-line" data-open-chat><svg><use href="#i-chat"/></svg>Chat with our agents</button>
+    <button type="button" class="btn btn-line" data-open-chat><svg><use href="#i-chat"/></svg>Chat with us</button>
   </div>
-  <p class="closer-mail">Or email <a href="mailto:info@hearunbound.com?subject=Hear%20Unbound%20question">info@hearunbound.com</a></p>
 </section>
 
-<div class="chatpanel" id="chatpanel" role="dialog" aria-modal="true" aria-labelledby="chat-title" hidden>
-  <!-- Guided scheduling chat (js/chat.js). It runs in the browser and sends nothing until the visitor presses send, which opens their email app. Replace the mailto with a secure endpoint or CRM when one exists. -->
-  <div class="cp-head">
-    <div class="cp-title"><b id="chat-title">Schedule your appointment</b><span>Automated assistant. Our digital team follows up with you personally.</span></div>
-    <button type="button" class="cp-restart" hidden>Start over</button>
-    <button type="button" class="cp-x" aria-label="Close chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  </div>
-  <div class="cp-log" role="log" aria-live="polite" aria-label="Conversation"></div>
-  <div class="cp-reply"></div>
-</div>
 
 </main>
 
@@ -614,7 +665,7 @@
       <a href="privacy.html">Privacy Policy</a>
       <a href="terms.html">Terms of Use</a>
     </nav>
-    <a class="f-mail" href="mailto:info@hearunbound.com?subject=Hear%20Unbound%20question"><svg><use href="#i-mail"/></svg>info@hearunbound.com</a>
+    <a class="f-mail" href="schedule.html#sch-form"><svg><use href="#i-cal"/></svg>Send us a request</a>
   </div>
   <p class="f-legal">Hear Unbound is an online lead generation website. Prescription hearing aids are not mailed directly to patients, as this is prohibited by Florida law. Individual results vary. A licensed hearing care provider determines whether hearing aids are recommended for your hearing loss and dispenses the hearing aids. All licensed hearing care providers in our network abide by the Florida Statutes and hold an active license to test and treat hearing loss in a certified soundproof environment. &copy; 2026 Hear Unbound.</p>
 </footer>
@@ -624,10 +675,13 @@
   <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
   <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8s-.2-1.6-.9-2.3c-.9-.9-1.8-.9-2.3-1C15.6 4.5 12 4.5 12 4.5s-3.6 0-6.8.2c-.5.1-1.4.1-2.3 1C2.2 6.4 2 8 2 8s-.2 1.9-.2 3.8v1.7c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2 .9 2.5 1 1.8.2 7.6.2 7.6.2s3.6 0 6.8-.2c.5-.1 1.4-.1 2.3-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8v-1.7C22.2 9.9 22 8 22 8zM10 15.5v-6l5.5 3z"/></svg></a>
 </div>
-<button type="button" class="chat" aria-label="Chat with our agents" data-open-chat><svg><use href="#i-chat"/></svg></button>
 <a class="reward" href="#start">Free hearing evaluation</a>
 
+<script src="js/aids.js"></script>
 <script src="js/main.js"></script>
+<script src="js/colors.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/site.js"></script>
 <script src="js/chat.js"></script>
 <script src="js/prefs.js"></script>
 </body>

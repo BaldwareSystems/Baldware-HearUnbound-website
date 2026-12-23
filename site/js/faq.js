@@ -1,5 +1,3 @@
-/* Announcement bar close */
-(()=>{const promo=document.getElementById('promo'); if(promo) promo.querySelector('.close').addEventListener('click',()=>promo.remove());})();
 /* Each topic fades in as it scrolls into view: heading first, then its questions, left and right columns offset slightly */
 (()=>{
   const groups=[...document.querySelectorAll('.faq-group')];

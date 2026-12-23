@@ -21,9 +21,22 @@ const SECURITY = {
   'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'self'; object-src 'none'; frame-ancestors 'none'",
 };
 
+// Runs api/request.js locally the way Vercel does, so the request form can be tested here.
+// Without REQUEST_WEBHOOK_URL or RESEND_API_KEY set, it answers 503 and the page falls back to email.
+async function api(req, res) {
+  const chunks = []; let size = 0;
+  for await (const c of req) { size += c.length; if (size > 20000) { res.writeHead(413).end(); return; } chunks.push(c); }
+  try { req.body = JSON.parse(Buffer.concat(chunks).toString('utf8') || 'null'); } catch { req.body = null; }
+  res.status = code => { res.statusCode = code; return res; };
+  res.json = obj => { res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(obj)); return res; };
+  const { default: handler } = await import('./api/request.js?v=' + Date.now());
+  await handler(req, res);
+}
+
 http.createServer(async (req, res) => {
   try {
     let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    if (path === '/api/request') { await api(req, res); return; }
     let file = normalize(join(ROOT, path));
     if (!file.startsWith(ROOT)) { res.writeHead(403, SECURITY).end('Forbidden'); return; }
     if ((await stat(file).catch(() => null))?.isDirectory()) file = join(file, 'index.html');
